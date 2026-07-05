@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shravan Molugu — Cloud &amp; DevOps Engineer</title>
+<meta name="description" content="Shravan Molugu — Cloud &amp; DevOps Engineer specializing in GCP, Kubernetes, Terraform, MLOps, and FinOps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:            #10141c;
+    --bg-raise:      #171c26;
+    --bg-raise-2:    #1e2430;
+    --border:        #2a3140;
+    --border-soft:   #1f2530;
+    --text:          #eceff4;
+    --text-muted:    #8b93a6;
+    --text-dim:      #5b6478;
+    --amber:         #f5a623;
+    --teal:          #4fd1c5;
+    --red:           #e5484d;
+
+    --font-display:  'Space Grotesk', sans-serif;
+    --font-mono:     'IBM Plex Mono', monospace;
+    --font-body:     'Inter', sans-serif;
+
+    --radius: 3px;
+    --container: 1120px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size:40px 40px;
+    background-attachment:fixed;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--amber); color:#10141c; }
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; }
+
+  .wrap{ max-width:var(--container); margin:0 auto; padding:0 28px; }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; background:var(--amber); display:inline-block; border-radius:1px; }
+
+  /* STATUS BAR / NAV */
+  .status-bar{
+    position:sticky; top:0; z-index:100;
+    background:rgba(16,20,28,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .status-bar .wrap{ display:flex; align-items:center; justify-content:space-between; height:56px; }
+  .brand{ font-family:var(--font-mono); font-weight:600; font-size:14px; letter-spacing:0.02em; display:flex; align-items:center; gap:8px; }
+  .brand .dot{ width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal); flex-shrink:0; }
+  nav.primary-nav{ display:flex; align-items:center; gap:28px; }
+  nav.primary-nav a{ font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.04em; color:var(--text-muted); text-transform:uppercase; transition:color .15s ease; white-space:nowrap; }
+  nav.primary-nav a:hover{ color:var(--amber); }
+
+  .status-readout{ display:flex; align-items:center; gap:14px; font-family:var(--font-mono); font-size:12px; color:var(--text-dim); }
+  .status-readout .status-pill{ display:flex; align-items:center; gap:6px; color:var(--teal); border:1px solid var(--border); padding:4px 9px; border-radius:20px; background:rgba(79,209,197,0.06); }
+  .status-readout .status-pill .dot{ width:6px; height:6px; border-radius:50%; background:var(--teal); animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.35; } }
+  .nav-toggle{ display:none; background:none; border:1px solid var(--border); color:var(--text); width:36px; height:36px; border-radius:var(--radius); font-family:var(--font-mono); cursor:pointer; }
+
+  @media (max-width:860px){
+    nav.primary-nav{ position:absolute; top:56px; left:0; right:0; background:var(--bg-raise); border-bottom:1px solid var(--border); flex-direction:column; align-items:flex-start; gap:0; padding:8px 28px 16px; display:none; }
+    nav.primary-nav.open{ display:flex; }
+    nav.primary-nav a{ padding:10px 0; width:100%; border-bottom:1px solid var(--border-soft); }
+    .status-readout .clock{ display:none; }
+    .nav-toggle{ display:block; }
+  }
+
+  /* HERO */
+  .hero{ padding:96px 0 72px; border-bottom:1px solid var(--border-soft); }
+  .hero h1{ font-family:var(--font-display); font-weight:700; font-size:clamp(2.1rem, 5vw, 3.6rem); line-height:1.08; letter-spacing:-0.01em; margin:18px 0 20px; max-width:820px; }
+  .hero h1 .accent{ color:var(--amber); }
+  .hero p.lede{ color:var(--text-muted); font-size:1.08rem; max-width:640px; margin-bottom:36px; }
+  .hero p.lede strong{ color:var(--text); font-weight:600; }
+
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px; }
+  .btn{ font-family:var(--font-mono); font-size:13px; letter-spacing:0.03em; text-transform:uppercase; padding:13px 22px; border-radius:var(--radius); border:1px solid var(--border); transition:all .15s ease; display:inline-flex; align-items:center; gap:8px; }
+  .btn-primary{ background:var(--amber); color:#181206; border-color:var(--amber); font-weight:600; }
+  .btn-primary:hover{ background:#ffb745; }
+  .btn-ghost{ color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--amber); color:var(--amber); }
+
+  .metrics-row{ display:grid; grid-template-columns:repeat(4, 1fr); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+  .metric{ padding:20px 22px; border-right:1px solid var(--border); background:var(--bg-raise); }
+  .metric:last-child{ border-right:none; }
+  .metric .value{ font-family:var(--font-mono); font-size:1.5rem; font-weight:600; color:var(--text); }
+  .metric .value .unit{ font-size:0.85rem; color:var(--text-dim); font-weight:400; margin-left:2px; }
+  .metric .label{ font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-dim); margin-top:6px; }
+  @media (max-width:700px){ .metrics-row{ grid-template-columns:repeat(2, 1fr); } .metric:nth-child(2){ border-right:none; } }
+
+  .panel-section{ padding:88px 0; border-bottom:1px solid var(--border-soft); }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:44px; flex-wrap:wrap; gap:12px; }
+  .section-head h2{ font-family:var(--font-display); font-size:1.9rem; font-weight:600; margin-top:10px; }
+  .section-head .note{ font-family:var(--font-mono); font-size:12px; color:var(--text-dim); max-width:280px; text-align:right; }
+  @media (max-width:700px){ .section-head .note{ text-align:left; max-width:100%; } }
+
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease; }
+  .reveal.is-visible{ opacity:1; transform:none; }
+
+  /* SKILLS */
+  .service-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+  .service-card{ background:var(--bg-raise); padding:26px 24px; }
+  .service-card.span-full{ grid-column: 1 / -1; }
+  .service-card .head{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+  .service-card .head .dot{ width:7px; height:7px; border-radius:50%; background:var(--teal); }
+  .service-card h3{ font-family:var(--font-display); font-size:1rem; font-weight:600; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted); border:1px solid var(--border); padding:5px 9px; border-radius:20px; background:var(--bg); }
+  @media (max-width:860px){ .service-grid{ grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:560px){ .service-grid{ grid-template-columns:1fr; } }
+
+  /* PROJECTS */
+  .deploy-list{ display:flex; flex-direction:column; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+  .deploy-card{ background:var(--bg-raise); padding:30px 28px; display:grid; grid-template-columns:200px 1fr; gap:28px; transition:background .15s ease; }
+  .deploy-card:hover{ background:var(--bg-raise-2); }
+  .deploy-meta{ font-family:var(--font-mono); }
+  .deploy-status{ display:inline-flex; align-items:center; gap:6px; font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--teal); border:1px solid var(--border); background:rgba(79,209,197,0.07); padding:4px 9px; border-radius:20px; margin-bottom:14px; }
+  .deploy-status .dot{ width:6px; height:6px; border-radius:50%; background:var(--teal); }
+  .deploy-meta .employer{ font-size:12.5px; color:var(--text); font-weight:600; margin-bottom:3px; }
+  .deploy-meta .dates{ font-size:11px; color:var(--text-dim); }
+  .deploy-body h3{ font-family:var(--font-display); font-size:1.3rem; font-weight:600; margin-bottom:10px; }
+  .deploy-body p.problem{ color:var(--text-muted); margin-bottom:14px; max-width:640px; }
+  .deploy-body .outcome{ font-family:var(--font-mono); font-size:13px; color:var(--amber); border-left:2px solid var(--amber); padding-left:12px; margin-bottom:18px; }
+  .deploy-body .stack-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .deploy-body .env-note{ font-family:var(--font-mono); font-size:11px; color:var(--text-dim); font-style:italic; }
+  @media (max-width:760px){ .deploy-card{ grid-template-columns:1fr; gap:16px; } }
+
+  /* POSTMORTEMS — empty state */
+  .postmortem-empty{ border:1px dashed var(--border); border-radius:var(--radius); padding:48px 32px; text-align:center; }
+  .postmortem-empty p{ color:var(--text-muted); font-family:var(--font-mono); font-size:13px; max-width:460px; margin:0 auto; }
+
+  /* CONTACT / RUNBOOK */
+  .runbook{ border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-raise); padding:40px; display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .runbook h3{ font-family:var(--font-display); font-size:1.5rem; margin-bottom:14px; }
+  .runbook p{ color:var(--text-muted); max-width:420px; }
+  .runbook-links{ display:flex; flex-direction:column; gap:14px; justify-content:center; }
+  .runbook-links a{ display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:13.5px; border-bottom:1px solid var(--border-soft); padding-bottom:10px; color:var(--text); }
+  .runbook-links a span.k{ color:var(--text-dim); }
+  .runbook-links a:hover{ color:var(--amber); }
+  @media (max-width:760px){ .runbook{ grid-template-columns:1fr; padding:28px; } }
+
+  footer{ padding:32px 0 48px; font-family:var(--font-mono); font-size:12px; color:var(--text-dim); }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+</style>
+</head>
+<body>
+
+  <div class="status-bar">
+    <div class="wrap">
+      <a href="#top" class="brand"><span class="dot"></span>SM // CLOUD-INFRA</a>
+
+      <nav class="primary-nav" id="primaryNav">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Deployments</a>
+        <a href="#postmortems">Postmortems</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="status-readout">
+        <span class="status-pill"><span class="dot"></span>Open to work</span>
+        <span class="clock" id="utcClock">--:--:-- UTC</span>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">≡</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Cloud &middot; DevOps &middot; MLOps &middot; FinOps &middot; Platform Engineering</span>
+        <h1>I keep other people&rsquo;s<br>3am pages <span class="accent">quiet.</span></h1>
+        <p class="lede">
+          I&rsquo;m <strong>Shravan Molugu</strong>, a Cloud &amp; DevOps engineer with 7+ years building secure,
+          automated, cost-optimized infrastructure across <strong>GCP, AWS, and Azure</strong> — with deep hands-on
+          work in Kubernetes, Terraform, CI/CD, FinOps, and end-to-end MLOps on Vertex AI. I've shipped platform
+          modernization and disaster recovery programs inside HIPAA- and CJIS-regulated environments.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">View deployments</a>
+          <a class="btn btn-ghost" href="resume.pdf" download>Download resume</a>
+          <a class="btn btn-ghost" href="https://github.com/smolugu7" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric">
+            <div class="value" id="uptimeValue">--<span class="unit">yrs</span></div>
+            <div class="label">Career uptime</div>
+          </div>
+          <div class="metric">
+            <div class="value">20<span class="unit">+</span></div>
+            <div class="label">Systems in production</div>
+          </div>
+          <div class="metric">
+            <div class="value">60<span class="unit">%</span></div>
+            <div class="label">Onboarding time cut</div>
+          </div>
+          <div class="metric">
+            <div class="value">$35<span class="unit">K+/yr</span></div>
+            <div class="label">Cloud cost savings</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="panel-section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Service map</span>
+            <h2>What&rsquo;s running in production</h2>
+          </div>
+          <div class="note">Grouped the way an actual platform team would organize a stack.</div>
+        </div>
+
+        <div class="service-grid reveal">
+          <div class="service-card">
+            <div class="head"><span class="dot"></span><h3>Cloud Platforms</h3></div>
+            <div class="chip-row">
+              <span class="chip">GCP</span><span class="chip">AWS</span>
+              <span class="chip">Azure</span><span class="chip">Azure AD</span>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="head"><span class="dot"></span><h3>IaC &amp; GitOps</h3></div>
+            <div class="chip-row">
+              <span class="chip">Terraform</span><span class="chip">AWS CDK</span>
+              <span class="chip">Helm</span><span class="chip">ArgoCD</span><span class="chip">Spinnaker</span>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="head"><span class="dot"></span><h3>Containers &amp; Orchestration</h3></div>
+            <div class="chip-row">
+              <span class="chip">Docker</span><span class="chip">Kubernetes</span>
+              <span class="chip">GKE</span><span class="chip">EKS</span><span class="chip">OpenShift</span>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="head"><span class="dot"></span><h3>CI/CD &amp; Release</h3></div>
+            <div class="chip-row">
+              <span class="chip">GitHub Actions</span><span class="chip">Jenkins</span>
+              <span class="chip">GitLab CI</span><span class="chip">Harness</span><span class="chip">Cloud Build</span>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="head"><span class="dot"></span><h3>Observability &amp; FinOps</h3></div>
+            <div class="chip-row">
+              <span class="chip">Prometheus</span><span class="chip">Grafana</span>
+              <span class="chip">ELK Stack</span><span class="chip">Cloudability</span><span class="chip">BigQuery</span>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="head"><span class="dot"></span><h3>Security &amp; Compliance</h3></div>
+            <div class="chip-row">
+              <span class="chip">IAM</span><span class="chip">RBAC</span><span class="chip">OPA</span>
+              <span class="chip">HIPAA</span><span class="chip">CJIS</span><span class="chip">KMS</span>
+            </div>
+          </div>
+          <div class="service-card span-full">
+            <div class="head"><span class="dot"></span><h3>MLOps &amp; AI/ML</h3></div>
+            <div class="chip-row">
+              <span class="chip">Vertex AI Workbench</span><span class="chip">Vertex AI Model Registry</span>
+              <span class="chip">Vertex AI Endpoints</span><span class="chip">Dataproc</span>
+              <span class="chip">Dialogflow CX</span><span class="chip">Generative AI APIs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="panel-section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Deployments</span>
+            <h2>Things I&rsquo;ve actually shipped</h2>
+          </div>
+          <div class="note">Real engagements — enterprise codebases, so linked as case studies rather than public repos.</div>
+        </div>
+
+        <div class="deploy-list reveal">
+
+          <div class="deploy-card">
+            <div class="deploy-meta">
+              <span class="deploy-status"><span class="dot"></span>Deployed</span>
+              <div class="employer">Wells Fargo</div>
+              <div class="dates">Aug 2025 – Present</div>
+            </div>
+            <div class="deploy-body">
+              <h3>Enterprise FinOps Cost Visibility Platform</h3>
+              <p class="problem">Built standardized resource labeling and billing dashboards across GCP services — Vertex AI Workbench, Cloud Storage, Dataproc — giving business units granular, auditable cost attribution across the AI/ML platform.</p>
+              <div class="outcome">→ Gave finance and engineering teams unit-level cost visibility across the enterprise AI/ML platform for the first time.</div>
+              <div class="stack-chips">
+                <span class="chip">Cloudability</span><span class="chip">GCP Billing</span><span class="chip">BigQuery</span><span class="chip">Vertex AI</span>
+              </div>
+              <div class="env-note">Enterprise engagement — proprietary codebase</div>
+            </div>
+          </div>
+
+          <div class="deploy-card">
+            <div class="deploy-meta">
+              <span class="deploy-status"><span class="dot"></span>Deployed</span>
+              <div class="employer">Wells Fargo</div>
+              <div class="dates">Aug 2025 – Present</div>
+            </div>
+            <div class="deploy-body">
+              <h3>End-to-End Disaster Recovery &amp; Reliability Program</h3>
+              <p class="problem">Designed and implemented DR infrastructure for production, aligned to enterprise resiliency standards, plus metric- and quota-based alerting to catch degradation before it became an outage.</p>
+              <div class="outcome">→ Standardized proactive monitoring across every critical GCP service supporting model-development workloads.</div>
+              <div class="stack-chips">
+                <span class="chip">GCP DR Design</span><span class="chip">Alerting</span><span class="chip">Cloud Monitoring</span>
+              </div>
+              <div class="env-note">Enterprise engagement — proprietary codebase</div>
+            </div>
+          </div>
+
+          <div class="deploy-card">
+            <div class="deploy-meta">
+              <span class="deploy-status"><span class="dot"></span>Deployed</span>
+              <div class="employer">Wells Fargo</div>
+              <div class="dates">Aug 2025 – Present</div>
+            </div>
+            <div class="deploy-body">
+              <h3>Terraform-Standardized AI/ML Platform Onboarding</h3>
+              <p class="problem">Refactored and built reusable Terraform modules for IAM, networking, Dataproc, and Vertex AI Workbench to onboard new business units onto the enterprise AI/ML platform.</p>
+              <div class="outcome">→ Cut new Model Development Center onboarding time by more than 60%.</div>
+              <div class="stack-chips">
+                <span class="chip">Terraform</span><span class="chip">IAM</span><span class="chip">Dataproc</span><span class="chip">Vertex AI Workbench</span>
+              </div>
+              <div class="env-note">Enterprise engagement — proprietary codebase</div>
+            </div>
+          </div>
+
+          <div class="deploy-card">
+            <div class="deploy-meta">
+              <span class="deploy-status"><span class="dot"></span>Deployed</span>
+              <div class="employer">Wells Fargo</div>
+              <div class="dates">Aug 2025 – Present</div>
+            </div>
+            <div class="deploy-body">
+              <h3>Vertex AI Model Serving &amp; MLOps Pipeline</h3>
+              <p class="problem">Operationalized the end-to-end ML lifecycle — model experimentation in Workbench, registration, deployment to Vertex AI Endpoints for online inference, and orchestrated Custom Jobs for scalable batch inference.</p>
+              <div class="outcome">→ Took models from experimentation to production-served endpoints as a repeatable, enterprise-scale pipeline.</div>
+              <div class="stack-chips">
+                <span class="chip">Vertex AI</span><span class="chip">Model Registry</span><span class="chip">MLOps</span><span class="chip">Docker</span>
+              </div>
+              <div class="env-note">Enterprise engagement — proprietary codebase</div>
+            </div>
+          </div>
+
+          <div class="deploy-card">
+            <div class="deploy-meta">
+              <span class="deploy-status"><span class="dot"></span>Deployed</span>
+              <div class="employer">Office of Mgmt &amp; Enterprise Services</div>
+              <div class="dates">Jan 2022 – Present</div>
+            </div>
+            <div class="deploy-body">
+              <h3>Multi-Cloud Billing &amp; Cost Governance Pipeline</h3>
+              <p class="problem">Built a serverless pipeline ingesting AWS, Azure, and GCP billing data into BigQuery, plus interactive dashboards surfacing idle resources and high-cost workloads.</p>
+              <div class="outcome">→ Uncovered ~$35K/year in savings and cut unplanned spend by 25%.</div>
+              <div class="stack-chips">
+                <span class="chip">BigQuery</span><span class="chip">Cloud Functions</span><span class="chip">Data Studio</span><span class="chip">Multi-Cloud</span>
+              </div>
+              <div class="env-note">Enterprise engagement — proprietary codebase</div>
+            </div>
+          </div>
+
+          <div class="deploy-card">
+            <div class="deploy-meta">
+              <span class="deploy-status"><span class="dot"></span>Deployed</span>
+              <div class="employer">Office of Mgmt &amp; Enterprise Services</div>
+              <div class="dates">Jan 2022 – Present</div>
+            </div>
+            <div class="deploy-body">
+              <h3>Zero-Downtime GCP Platform Migration (20+ Workloads)</h3>
+              <p class="problem">Migrated on-prem workloads to GCP via Private Service Connect and Dedicated Interconnect for HIPAA-regulated applications, and led the cutover of 20+ workloads across organizations.</p>
+              <div class="outcome">→ Maintained 99.99% uptime across 20+ critical state-agency systems through the migration.</div>
+              <div class="stack-chips">
+                <span class="chip">GKE</span><span class="chip">Terraform</span><span class="chip">HIPAA / CJIS</span><span class="chip">Migration</span>
+              </div>
+              <div class="env-note">Enterprise engagement — proprietary codebase</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="postmortems" class="panel-section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Postmortems</span>
+            <h2>What broke, and what I learned</h2>
+          </div>
+          <div class="note">Write-ups framed the way real incident reviews are — what happened, why, and the fix.</div>
+        </div>
+
+        <!-- EDIT ME: once you've written a real postmortem/build-notes post,
+             replace this empty state with actual entries (see index_backup
+             or the README for the original card markup to reuse). -->
+        <div class="postmortem-empty reveal">
+          <p>First write-ups in progress — check back soon, or follow along on GitHub.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="panel-section" style="border-bottom:none;">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Runbook</span>
+            <h2>How to reach me</h2>
+          </div>
+        </div>
+        <div class="runbook reveal">
+          <div>
+            <h3>Currently exploring Cloud / DevOps / Platform / MLOps roles</h3>
+            <p>Based in Charlotte, NC. Open to remote and relocation.</p>
+          </div>
+          <div class="runbook-links">
+            <a href="mailto:shravan.molugu.7@gmail.com"><span class="k">Email</span> shravan.molugu.7@gmail.com</a>
+            <a href="https://linkedin.com/in/shravan-m-50829a230" target="_blank" rel="noopener"><span class="k">LinkedIn</span> /in/shravan-m-50829a230</a>
+            <a href="https://github.com/smolugu7" target="_blank" rel="noopener"><span class="k">GitHub</span> /smolugu7</a>
+            <a href="resume.pdf" download><span class="k">Resume</span> Download PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; <span id="year"></span> Shravan Molugu — built with plain HTML/CSS/JS, deployed on GitHub Pages.</span>
+      <span>Status: operational</span>
+    </div>
+  </footer>
+
+  <script>
+    const clockEl = document.getElementById('utcClock');
+    function tickClock(){
+      const now = new Date();
+      const hh = String(now.getUTCHours()).padStart(2,'0');
+      const mm = String(now.getUTCMinutes()).padStart(2,'0');
+      const ss = String(now.getUTCSeconds()).padStart(2,'0');
+      clockEl.textContent = `${hh}:${mm}:${ss} UTC`;
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    const CAREER_START = new Date('2018-05-01T00:00:00Z');
+    const uptimeEl = document.getElementById('uptimeValue');
+    function updateUptime(){
+      const now = new Date();
+      const years = (now - CAREER_START) / (1000 * 60 * 60 * 24 * 365.25);
+      uptimeEl.innerHTML = years.toFixed(1) + '<span class="unit">yrs</span>';
+    }
+    updateUptime();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const navToggle = document.getElementById('navToggle');
+    const primaryNav = document.getElementById('primaryNav');
+    navToggle.addEventListener('click', () => { primaryNav.classList.toggle('open'); });
+    primaryNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => primaryNav.classList.remove('open'));
+    });
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReduced){
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }
+  </script>
+
+</body>
+</html>
